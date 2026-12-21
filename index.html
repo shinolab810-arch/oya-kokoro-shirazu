@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>親のココロ子シラズ</title>
+  <style>
+    :root {
+      --bg: #9e2a22;
+      --bg-deep: #781d17;
+      --surface: #fbf7ee;
+      --card: #f4ecda;
+      --ink: #241d18;
+      --muted: #685b4f;
+      --gold: #c89d3c;
+      --line: #dccaa9;
+      --accent: #a92d24;
+      --accent-ink: #fffdf8;
+      --pine: #2f5b44;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.5;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+    }
+    .screen { display: none; width: 100%; min-height: 100%; }
+    .screen.is-active { display: flex; }
+
+    .panel {
+      width: 100%;
+      min-height: calc(100dvh - 18px);
+      background: var(--surface);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-body { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .center-head { text-align: center; }
+    .eyebrow {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    h1 { margin: 4px 0 0; font-size: 27px; line-height: 1.25; color: var(--ink); }
+    h2 { margin: 0; font-size: 19px; line-height: 1.36; }
+    .q-title { min-height: 2.6em; display: flex; align-items: flex-start; }
+    p { margin: 0; overflow-wrap: anywhere; }
+
+    .lead-box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+    .lead-step { display: flex; gap: 8px; align-items: baseline; }
+    .lead-num {
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+      min-width: 3.5em;
+    }
+    .rule-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      line-height: 1.55;
+    }
+
+    .progress-wrap {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+
+    .thumb-zone { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .memo-input {
+      width: 100%;
+      min-height: 126px;
+      max-height: 210px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 13px;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: none;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .surprise-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
